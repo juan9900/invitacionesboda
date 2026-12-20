@@ -26,6 +26,8 @@ export default function NuevoInvitado() {
           name="telefono"
           type="tel"
           placeholder="+34..."
+          pattern="\+[\d\s\-().]{6,25}"
+          title="Debe empezar por + y el código de país, ej. +34 666 123 456"
         />
         <SelectField label="Lado" name="lado">
           <option value="">— Sin asignar —</option>

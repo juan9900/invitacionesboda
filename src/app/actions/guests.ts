@@ -11,7 +11,8 @@ const GuestInput = z.object({
   pases: z.coerce.number().int().min(1).max(20),
   telefono: z
     .string()
-    .trim()
+    // Acepta números pegados con espacios, guiones, puntos o paréntesis
+    .transform((v) => v.replace(/[\s\-().]/g, ''))
     .regex(/^\+\d{6,15}$/, 'Teléfono debe empezar por + y solo dígitos')
     .or(z.literal(''))
     .transform((v) => (v === '' ? null : v))
