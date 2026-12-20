@@ -9,14 +9,16 @@ import { newSlug } from '@/lib/slug'
 const GuestInput = z.object({
   nombres: z.string().min(1).max(120),
   pases: z.coerce.number().int().min(1).max(20),
-  telefono: z
-    .string()
+  telefono: z.preprocess(
     // Acepta números pegados con espacios, guiones, puntos o paréntesis
-    .transform((v) => v.replace(/[\s\-().]/g, ''))
-    .regex(/^\+\d{6,15}$/, 'Teléfono debe empezar por + y solo dígitos')
-    .or(z.literal(''))
-    .transform((v) => (v === '' ? null : v))
-    .nullable(),
+    (v) => (typeof v === 'string' ? v.replace(/[\s\-().]/g, '') : v),
+    z
+      .string()
+      .regex(/^\+\d{6,15}$/, 'Teléfono debe empezar por + y solo dígitos')
+      .or(z.literal(''))
+      .transform((v) => (v === '' ? null : v))
+      .nullable(),
+  ),
   lado: z
     .enum(['novio', 'novia'])
     .or(z.literal(''))
